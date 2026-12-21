@@ -3595,6 +3595,16 @@ Each entry format:
 - **Summary:** A measured lighting-match workflow that replaces eyeballed compositing. Shoot a ColorChecker in the plate and in bracketed 360 stills, merge to an HDRI in Photoshop, convert both through per-source ACES IDTs in Nuke (Input - Panasonic - V-Log - V-Gamut for GH5 footage, Utility - Linear - sRGB for the HDRI), then sample the same grey patch in each and multiply the HDRI per-channel until they match. Sun strength is set objectively by rendering an ACEScg ColorChecker EXR in-scene until its grey patch reads the plate's value. Compositing is then just plate x Shadow Catcher pass, Alpha Over, and two Color Balance tweaks.
 - **File:** tutorials/finally-a-vfx-workflow-with-less-guesswork.md
 
+
+### Teaching you my secret shader tricks - Blender 3D Tutorial - T0048
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=2k1yTVbDFhk
+- **Author:** Technouveau™
+- **Blender Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048.md
+
 ---
 
 ## Tag Reference
