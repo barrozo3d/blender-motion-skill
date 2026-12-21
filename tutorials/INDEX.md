@@ -3600,9 +3600,9 @@ Each entry format:
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=2k1yTVbDFhk
 - **Author:** Technouveau™
-- **Blender Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **Blender Version:** Blender 5.3.0 -- observed in frame_000
+- **Tags:** materials, shaders, procedural, cycles, intermediate, blender-5x
+- **Summary:** Technouveau layered grime shader (Blender 5.3, Cycles) for hard-surface kitbash: Mix Color nodes used as Photoshop layers. Image base, Overlay dust from Ambient Occlusion through a multi-stop ramp (blue stop before white for weathered falloff), Darken pre-wear, Lighten chipped edges from the bevel-difference trick (scratch image into Bevel Radius, Difference against a 0-radius Bevel), painterly Noise masks (Lacunarity 0.4, Distortion 10, Object coords) on the dust and edge-wear factors, and a second AO node keeping wear out of crevices.
 - **File:** tutorials/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048.md
 
 ---

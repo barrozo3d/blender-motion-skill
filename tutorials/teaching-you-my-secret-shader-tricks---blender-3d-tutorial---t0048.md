@@ -4,13 +4,15 @@ source: YouTube
 url: https://www.youtube.com/watch?v=2k1yTVbDFhk
 author: Technouveau™
 ingested: 2026-12-21
-blender_version: "[PENDING]"
-tags: []
-extraction_status: pending
+blender_version: "Blender 5.3.0 -- observed in frame_000"
+tags: [materials, shaders, procedural, cycles, intermediate, blender-5x]
+extraction_status: complete
 frames_dir: tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 21
+frame_status: complete
+grounding: key-steps-anchored (22/22 steps, 2026-12-21)
 uncertainty_frames: []
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # Teaching you my secret shader tricks - Blender 3D Tutorial - T0048
@@ -24,12 +26,7 @@ uncertainty_frames: []
 ## Raw Data (for Claude Code extraction)
 
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048 <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Full Content [0:00]
@@ -366,30 +363,90 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [0:08] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_000.jpg — full shader overview
+- [1:37] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_001.jpg — ao node samples 8 toggles off
+- [2:35] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_002.jpg — colorramp into mix color
+- [3:12] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_003.jpg — overlay mode dusty orange stop
+- [4:02] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_004.jpg — blue stop before white
+- [5:11] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_005.jpg — ao distance softer
+- [5:33] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_006.jpg — scratch map texture
+- [7:22] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_007.jpg — bevel difference mix setup
+- [8:06] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_008.jpg — mix lighten chipping
+- [9:13] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_009.jpg — chipping ramp contrast
+- [10:38] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_010.jpg — noise texture settings
+- [11:13] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_011.jpg — object texcoord mapping scale
+- [11:53] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_012.jpg — noise mask on dust factor
+- [13:40] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_013.jpg — mix multiply before lighten
+- [14:36] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_014.jpg — darken brown edge result
+- [16:30] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_015.jpg — base texture plugged
+- [17:42] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_016.jpg — roughness colorramp
+- [19:20] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_017.jpg — layer stack recap
+- [20:20] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_018.jpg — labelled shader frames
+- [21:12] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_019.jpg — ao mask edgewear
+- [23:55] tutorials/frames/teaching-you-my-secret-shader-tricks---blender-3d-tutorial---t0048/frame_020.jpg — painterly mask on scratches
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+A layered "Photoshop blend-mode" grime shader for hard-surface kitbash models: an image base colour, then an **Overlay** dust layer from Ambient Occlusion through a multi-stop Color Ramp, a **Darken** pass of brown "pre-wear", and a **Lighten** pass of chipped edges built from the bevel-difference trick, each layer masked by procedural noise for a painterly, airbrushed look.
 
 ### Summary
-[PENDING EXTRACTION]
+24m56s, single section, **Blender 5.3.0** (title bar in every frame, e.g. [frame_000]). Rendered in Cycles on GPU. This video demonstrates a technique: the full node graph is built step by step on a starship kitbash model (`Standard_Ship_Material`), and every layer is shown in the viewport as it goes in. The author treats Mix Color nodes as Photoshop layers. The stack, bottom to top [frame_018]: **Main Texture** → **Dust and Dirt** (Overlay) → **Pre Edge Wear Darkening** (Darken) → **Edge Wear** (Lighten) → Principled BSDF. Two "Painterly" noise masks break up the dust and the edge wear.
+
+Two details are worth stealing on their own. First, a **blue colour stop placed just before white** in the AO ramp gives a faint cold tint at the dust falloff, which reads like weathering or sun damage [frame_004]. Second, the edge-wear mask is fed into a **second Ambient Occlusion node's Color input**, so wear disappears from crevices that would never get scuffed [frame_019] [frame_020]. The bevel-difference edge mask is credited on screen to Christopher Fraser and Riley B3D [transcript 6:44].
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. **Base setup.** Start from a flat grey on a Principled BSDF (Metallic `0.328`, Roughness `0.500`, IOR `1.450`), with a **Bevel** node (Samples `8`, Radius `0.005`) in Normal to soften every edge. A **Hue/Saturation/Value** node (Hue `0.500`, Saturation `1.000`, Value `4.000`, Factor `1.000`) sits in front of Base Color as the adjustment layer for whatever texture comes later [frame_001].
+2. **Dust source.** Add an **Ambient Occlusion** node: Samples `8`, **Inside off, Only Local off**. Both must be off, or separate unconnected kitbash parts will not occlude each other [frame_001] [transcript 1:38]. The starting Distance is `4.000` [frame_001].
+3. AO output → a stretched-out **Color Ramp** (RGB, Linear) → a second **Hue/Saturation/Value** (Value `2.000`). That feeds the B input of a **Mix (Color)** node whose A is the base HSV; Clamp Factor is on and Factor is `0.500` [frame_002].
+4. Add a **dusty orange/tan stop** in the middle of the AO ramp (position `0.565`). Then set the mix blend mode to **Overlay** from the Blending Mode menu (Mix / Darken / Multiply / Color Burn / Lighten / Screen / Color Dodge / Add / Overlay / Soft Light / Linear Light / Difference / …) [frame_003]. Overlay affects both darks and brights; Darken and Lighten only affect one side [transcript 3:14].
+5. **The blue trick:** add a pale **blue stop just before the white end** of the AO ramp (4 stops; the blue stop sits at `0.860` in the frame), which tints the dust falloff [frame_004]. Raise the dust HSV Saturation to `2.000` [frame_004], then pull it back to `1.500` [frame_005].
+6. Tune the AO **Distance** to the object's scale: small values give a sharp effect, large values a softer one. It is typed up to `10` here [frame_005], and the final graph uses `10.000` [frame_018]. The Overlay factor ends at `1.000` [frame_005].
+7. **Edge-wear source map.** Load a grainy, soft scratch/noise image, `Scratches_04.png`, built by the author in Photoshop from free textures. It needs soft falloff as well as grain, because the hard edges are made in the shader [frame_006].
+8. **Bevel-difference edge mask:** Texture Coordinate → **Mapping** (Point, Scale `1.000`) → `Scratches_04.png` (Linear, Flat, Repeat, Single Image, sRGB, Straight). Its **Color goes into the Radius socket** of a **Bevel** (Samples `8`). A second **Bevel** has Samples `2` and Radius `0.000`. Both Normals go into a **Mix (Color)** set to **Difference** (Clamp Factor on, Factor `1.000`), and the difference is the edge mask [frame_007].
+9. Difference → **Color Ramp** → B of a new **Mix (Color)** set to **Lighten**, whose A is the Overlay result. Lighten → Base Color [frame_008]. Nothing shows at first because the base is too bright, so dim the core HSV (Value `4.000` → `2.000`) until the chips read [frame_008] [transcript 8:08].
+10. Crush the edge ramp to taste (stop at `0.081` here) for white chipped edges on every corner [frame_009]. The final graph uses `0.681` [frame_000].
+11. **Painterly dust mask:** a **Noise Texture** (3D, fBM, Normalize on) at Scale `15.000`, Detail `3.000`, Roughness `2.000`, with Lacunarity under edit [frame_010]. It settles at **Lacunarity `0.400`, Distortion `10.000`** [frame_011]. Noise → **Color Ramp** (stop at `0.307`) for contrast [frame_010].
+12. Give it **Texture Coordinate ▸ Object** with a single reference object (`Cylinder.125`) so every part shares one mapping instead of per-object coordinates, via a **Mapping** node whose Scale is then edited [frame_011]. The final value is Scale `0.100` on all axes, in the "Dust Mask - Painterly" frame [frame_000].
+13. Plug the painterly ramp into the **Overlay Factor**, so the dust comes through in swirly, airbrushed patches [frame_012].
+14. **Pre-wear darkening:** insert a Mix (Color) between Overlay and Lighten, first as **Multiply** (Factor `1.000`) [frame_013]. Feed it a duplicate of the scratch/bevel-difference chain with an **inverted Color Ramp** (stop at `0.062`, brown) and switch it to **Darken**. Darken is more linear and easier to colour-pick than Multiply [frame_014] [transcript 14:33]. The bevel in this copy shows Radius `0.020` [frame_014].
+15. Add a **Color Ramp between the scratch image and the Bevel** in the darkening chain (stop at `0.332`), so the dark band follows the scratches instead of spraying behind them [frame_015].
+16. **Main texture:** plug in `Black_Dirty.jpg` → HSV (Value `2.000`) → the Overlay's A input. Its white scratches and brown runs echo the procedural layers [frame_015]. Scale the texture's mapping up to raise its apparent resolution relative to the effects [transcript 17:00].
+17. **Roughness:** a **Color Ramp** (stop at `0.264`) driven from the layered colour → Principled **Roughness**, so worn metal is shinier than paint [frame_016].
+18. Recap of the layer order: base texture, **Overlay** dust, **Darken** pre-scratch, **Lighten** chipping [frame_017] [transcript 19:10–20:14].
+19. Organise it into labelled frames: **Edge Wear**, **Pre Edge Wear Darkening**, **Main Texture**, **Dust and Dirt**, **Dust Mask - Painterly**. Material Properties confirms Base Color ← Lighten, Roughness ← Color Ramp, Normal ← Bevel [frame_018].
+20. **Keep wear out of crevices:** add a second **Ambient Occlusion** (Samples `8`, Distance `0.200`) → **Color Ramp** (stop at `0.622`), previewed straight to the surface to judge it [frame_019]. The edge-wear ramp output is wired into this AO node's **Color** input; AO → Color Ramp (`0.676`) then carries the masked wear on toward the Lighten layer [frame_020]. Exactly which Lighten socket receives it is `[unverified — wire end not legible]`.
+21. **Painterly edge-wear mask:** copy the dust-mask noise chain (Mapping Scale `0.100`; Noise Scale `5.000`, Detail `3.000`, Roughness `1.000`, Lacunarity `0.400`, Distortion `10.000`; ramp stop at `0.455`) into the **Lighten Factor**, so some scratches fade out [frame_020]. In the final graph this frame is titled "Edge Wear Mask - Painterly", with Noise Scale `20.000` [frame_000].
+22. Final graph, posted for screen-grabbing [frame_000]: Cycles, GPU Compute, viewport Noise Threshold `0.2000` / Max Samples `128`, render Noise Threshold `0.0050` / Max Samples `256`, OpenImageDenoise.
 
 ### Nodes / Settings
-[PENDING EXTRACTION]
+- **Principled BSDF**: Metallic 0.328, Roughness ← Color Ramp (0.264), IOR 1.450, Normal ← **Bevel** (Samples 8, Radius 0.005) [frame_001] [frame_016] [frame_018]
+- **Main Texture**: `Black_Dirty.jpg` → Hue/Saturation/Value (0.500 / 1.000 / 2.000) [frame_015] [frame_000]
+- **Dust and Dirt**: Ambient Occlusion (Samples 8, Inside off, Only Local off, Distance 10.000) → Color Ramp (black → tan → pale blue → white) → HSV (0.500 / 1.200 in final graph / 2.000) → Mix **Overlay** [frame_000] [frame_004] [frame_018]
+- **Dust Mask - Painterly**: Texture Coordinate (Object) → Mapping (Scale 0.100) → Noise Texture (3D, fBM, Normalize, Scale 15.000, Detail 3.000, Roughness 2.000, Lacunarity 0.400, Distortion 10.000) → Color Ramp (0.243) → Overlay Factor [frame_000] [frame_011]
+- **Edge Wear**: Texture Coordinate → Mapping (Point, Scale 1.000) → `Scratches_04.png` → Bevel.Radius (Samples 8); Bevel (Samples 2, Radius 0.000); Mix **Difference** (Factor 1.000) → Color Ramp (0.681) → AO.Color (Distance 0.200) → Color Ramp (0.676) → Mix **Lighten** [frame_007] [frame_020]
+- **Pre Edge Wear Darkening**: same chain plus a Color Ramp (0.332 → 0.043 final) before the Bevel; inverted brown Color Ramp (0.062) → Mix **Darken** (Factor 1.000) [frame_014] [frame_015] [frame_000]
+- **Edge Wear Mask - Painterly**: Mapping 0.100 → Noise (Scale 20.000, Detail 3.000, Roughness 1.000, Lacunarity 0.400, Distortion 10.000) → Color Ramp (0.455) → Lighten Factor [frame_000]
+- Blend-mode logic: Overlay = dust (affects darks and brights), Darken = pre-scratch shadow, Lighten = chips [transcript 20:02–20:14]
+- Render: Cycles, GPU Compute, OpenImageDenoise [frame_000]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Intermediate. No single node is hard, but there are about 35 nodes across five layers, and the result depends on balancing many ramps by eye.
 
 ### Blender Version
-[PENDING EXTRACTION]
+Blender 5.3.0 (title bar, [frame_000]). Every node used (Ambient Occlusion, Bevel, Mix Color blend modes, Noise Texture) exists in Blender 3.x and 4.x, so the method is not version-locked.
 
 ### Tags
-[PENDING EXTRACTION]
+materials, shaders, procedural, cycles, intermediate, blender-5x
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- [3 Easy steps to make Realistic Materials](3-easy-steps-to-make-realistic-materials.md): the same bevel-difference edge-wear mask, used as a fully procedural paint-over-metal stack
+- [How to texture REALISTIC buildings in Blender #b3d](how-to-texture-realistic-buildings-in-blender-b3d.md): procedural edge wear plus AO dirt as a finishing layer
+- [Mastering Complex Textures in Blender](mastering-complex-textures-in-blender.md): layering procedural and scanned image textures
+- [How To Make Better Materials In Blender 5.2](how-to-make-better-materials-in-blender-52.md): masking with Color Ramp and Noise Texture, and texture layering
